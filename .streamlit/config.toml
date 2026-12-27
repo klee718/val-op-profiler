@@ -1,0 +1,58 @@
+# ValOP Profiler: dark, dense "mission console" theme. One accent, neutral greys,
+# tabular mono figures. Locked to dark so charts and the minimap always match.
+
+[theme]
+base = "dark"
+primaryColor = "#2F7FD8"             # signal blue; white button text passes 4.5:1
+backgroundColor = "#0B0E13"
+secondaryBackgroundColor = "#131922"
+codeBackgroundColor = "#131922"
+textColor = "#D9DEE5"
+linkColor = "#6FB1F5"
+borderColor = "#242E3B"
+codeTextColor = "#C9D4E0"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "2px"
+buttonRadius = "2px"
+linkUnderline = false
+
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+headingFont = "'Barlow':https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+codeFontSize = "13px"
+headingFontSizes = ["26px", "20px", "17px", "15px", "14px", "12px"]
+headingFontWeights = [600, 600, 600, 500, 500, 500]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 500
+paddingTop = "1.5rem"
+paddingBottom = "2rem"
+
+greenColor = "#3FB97A"
+redColor = "#E5534B"
+yellowColor = "#D9A53A"
+orangeColor = "#E07B39"
+blueColor = "#4C9BEA"
+violetColor = "#9A86E8"
+grayColor = "#8B97A6"
+
+chartCategoricalColors = ["#4C9BEA", "#E07B39", "#3FB97A", "#9A86E8", "#D9A53A", "#E5534B", "#5CC8D6", "#8B97A6"]
+chartSequentialColors = ["#0E1A2B", "#12263F", "#163354", "#1B416B", "#205083", "#2A619C", "#3B76B5", "#548DCB", "#78A8DD", "#A6C8EE"]
+
+dataframeBorderColor = "#242E3B"
+dataframeHeaderBackgroundColor = "#131922"
+dataframeHeaderTextColor = "#AEB8C4"
+
+[theme.sidebar]
+backgroundColor = "#0F141B"
+secondaryBackgroundColor = "#18202B"
+codeBackgroundColor = "#18202B"
+codeTextColor = "#C9D4E0"
+textColor = "#D9DEE5"
+borderColor = "#242E3B"
+primaryColor = "#2F7FD8"
+linkColor = "#6FB1F5"
+
+[client]
+toolbarMode = "minimal"   # no Deploy button in the header
