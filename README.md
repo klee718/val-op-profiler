@@ -297,7 +297,8 @@ Operator kill is attributed to a known Op holder (start-of-round or mid-round). 
 
 * **Code:** MIT. See [LICENSE](LICENSE).
 * **Data:** the GRID feeds and Cloud9 supplements are **not** in this repository and are **not** MIT-licensed.
-  They are © GRID eSports GmbH, Riot Games, Inc. and Cloud9 Esports, Inc., licensed only for the hackathon.
+  They are © GRID eSports GmbH, Riot Games, Inc. and Cloud9 Esports, Inc., licensed only for the hackathon
+  under the Sky's The Limit 2026 data license (see the `stl-hackathon-2026-grid-starter` repo).
   `.gitignore` blocks `*.zst`, `*.jsonl`, `*.parquet`, `*.sqlite`, `*.duckdb`, `meta/` and the starter-repo folder. Derived parquet lives in the ignored `data/`.
   Check before you push:
 
