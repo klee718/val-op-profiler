@@ -33,6 +33,20 @@ Without the script: `uv run python -m src.demo.make_demo`, then
 In PyCharm, pick the **Dashboard (demo data)** run configuration (port 8502), which builds the demo data first.
 Nothing in the demo is derived from GRID data: names are generated and every number is simulated.
 
+### Hosted demo (Streamlit Community Cloud)
+
+The app can be hosted as-is, because it never needs the licensed data: when no processed GRID data is
+present it builds the demo league on the first visit (about 15 s) and opens it with the demo banner.
+`VALOP_DEMO=1` forces demo mode even where real data exists.
+
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub and choose **Create app**.
+2. Repository: this repo; branch `master`; main file `app/dashboard.py`.
+3. Under *Advanced settings*, pick Python 3.12 or newer (tested on 3.12 and 3.14). Dependencies come
+   from `requirements.txt` (or `pyproject.toml` / `uv.lock`), and the theme from `.streamlit/config.toml`.
+4. Deploy. ✏️ *Hosted demo: add the app URL here.*
+
+Never upload `data/processed/` or any GRID file to a host: the license only allows local use.
+
 ---
 
 ## Quick start (with GRID data)

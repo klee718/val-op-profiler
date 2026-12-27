@@ -26,10 +26,8 @@ if [[ -n "${DEMO:-}" ]]; then
 fi
 
 if [[ ! -f "${VALOP_PROCESSED_DIR:-data/processed}/player_rounds.parquet" ]]; then
-    echo "No processed data yet. Build it first:" >&2
-    echo "  uv run python -m src.pipeline.build_dataset" >&2
-    echo "Or try the synthetic demo:  DEMO=1 ./start.sh" >&2
-    exit 1
+    echo "No processed GRID data found, so the app will open the synthetic demo league." >&2
+    echo "To use real data, build it first:  uv run python -m src.pipeline.build_dataset" >&2
 fi
 
 echo $$ > "$PIDFILE"   # exec keeps this PID, so it is the dashboard's PID

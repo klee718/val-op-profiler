@@ -9,6 +9,7 @@ Reads the derived tables in ``data/processed/`` (build them first with
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -29,8 +30,8 @@ st.set_page_config(page_title="ValOP Profiler", page_icon=":material/my_location
 ACCENT = "#4C9BEA"  # signal blue (matches .streamlit/config.toml)
 DEATH = "#E07B39"  # orange: distinct from blue for colour-blind viewers
 INK = "#D9DEE5"   # light marks on the dark plot
-PLOT_CONFIG = {"displayModeBar": False}
-PCT = "%.0f%%"  # share columns are scaled to 0–100 before display (printf formats do not scale)  # console look: no Plotly toolbar
+PLOT_CONFIG = {"displayModeBar": False}  # console look: no Plotly toolbar
+PCT = "%.0f%%"  # share columns are scaled to 0–100 before display (printf formats do not scale)
 ECON_ORDER = ["pistol", "eco", "semi-eco", "semi-buy", "full-buy", "unknown"]
 
 
@@ -40,8 +41,33 @@ def get_dataset(path: str) -> om.Dataset:
     return om.load_dataset(path, use_meta_names=not is_demo(path))
 
 
-def is_demo(path: str) -> bool:
+def is_demo(path: str | Path) -> bool:
     return (Path(path) / "DEMO").exists()
+
+
+@st.cache_resource(show_spinner="Building the synthetic demo league (about 15 s, first visit only)…")
+def ensure_demo(path: str) -> str:
+    """Generate the demo tables once per server (the marker file is written last, so it means complete)."""
+    from src.demo import make_demo
+
+    if not (is_demo(path) and (Path(path) / "player_rounds.parquet").exists()):
+        make_demo.write(Path(path))
+    return path
+
+
+def data_dir() -> str:
+    """Real processed data when present; otherwise (or with VALOP_DEMO=1) the synthetic demo league.
+
+    This is what makes a hosted copy work, e.g. on Streamlit Community Cloud: the licensed GRID data is
+    never deployed, so the app finds no real data and builds the demo league on first visit.
+    """
+    from src.demo import make_demo
+
+    real = Path(config.PROCESSED_DIR)
+    if not os.environ.get("VALOP_DEMO") and (real / "player_rounds.parquet").exists():
+        return str(real)
+    target = real if real.resolve() == make_demo.DEMO_DIR.resolve() else make_demo.DEMO_DIR
+    return ensure_demo(str(target))
 
 
 @st.cache_resource(show_spinner="Deriving map zones…")
@@ -319,17 +345,12 @@ def main() -> None:
     st.title("ValOP Profiler", icon=":material/my_location:")
     st.caption("Operator and utility scouting from GRID esports data · Cloud9 × JetBrains Sky’s The Limit 2026")
 
-    proc = str(config.PROCESSED_DIR)
-    if not (Path(proc) / "player_rounds.parquet").exists():
-        st.warning("No processed data found. Build it from GRID data, or try the synthetic demo:", title="No data")
-        st.code("uv run python -m src.pipeline.build_dataset --team Cloud9 --limit 5\n"
-                "DEMO=1 ./start.sh   # synthetic league, no GRID data needed", language="bash")
-        st.stop()
+    proc = data_dir()
     if is_demo(proc):
         st.info("Every team, player, map and number here is made up by a seeded simulation "
-                "(src/demo/make_demo.py), so the app can be tried without GRID data. "
-                "The tendencies it finds were planted on purpose.", title="Demo mode: synthetic data",
-                icon=":material/science:")
+                "(src/demo/make_demo.py), so the app can be tried without GRID data, which is licensed and "
+                "never published. The tendencies it finds were planted on purpose.",
+                title="Demo mode: synthetic data", icon=":material/science:")
     ds = get_dataset(proc)
     ds.zones = get_zones(proc, callouts_mtime(), ds)
     ds.vods = vods.load_vods()

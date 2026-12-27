@@ -1210,7 +1210,7 @@ requires-dist = [
     { name = "plotly", specifier = ">=5.22" },
     { name = "pyarrow", specifier = ">=16" },
     { name = "pydantic", specifier = ">=2.7" },
-    { name = "streamlit", specifier = ">=1.40" },
+    { name = "streamlit", specifier = ">=1.69.0" },
     { name = "zstandard", marker = "python_full_version < '3.14'", specifier = ">=0.23" },
 ]
 

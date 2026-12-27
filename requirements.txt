@@ -1,0 +1,8 @@
+# For hosts that read requirements.txt (e.g. Streamlit Community Cloud). Mirrors pyproject.toml.
+pydantic>=2.7
+pandas>=2.2
+pyarrow>=16
+orjson>=3.10
+streamlit>=1.69.0
+plotly>=5.22
+zstandard>=0.23; python_version < '3.14'

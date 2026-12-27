@@ -289,7 +289,10 @@ def test_econ_buckets():
 
 
 def test_stream_reader_prefilter(tmp_path):
-    from compression import zstd
+    try:  # Python 3.14+
+        from compression import zstd
+    except ImportError:  # older Pythons (e.g. a hosted 3.12): same API from the zstandard package
+        import zstandard as zstd
 
     import orjson
 

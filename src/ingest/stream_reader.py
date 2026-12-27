@@ -6,6 +6,7 @@ the ``zstandard`` package.
 
 from __future__ import annotations
 
+import io
 import re
 from collections.abc import Iterable, Iterator
 from functools import lru_cache
@@ -25,7 +26,9 @@ except ImportError:  # pragma: no cover - exercised only on <3.14
     import zstandard as _zstandard
 
     def _open_zst(path: Path):
-        return _zstandard.open(path, "rb")
+        # zstandard's reader can't be iterated line by line; a BufferedReader on top can.
+        raw = _zstandard.ZstdDecompressor().stream_reader(open(path, "rb"), closefd=True)
+        return io.BufferedReader(raw)
 
 try:
     import orjson

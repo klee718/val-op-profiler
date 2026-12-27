@@ -76,16 +76,18 @@ MAPS = {"meridian": False, "saltmarsh": True}  # name → transposed?
 
 
 def _syllable_names(rng: np.random.Generator, n: int) -> list[str]:
-    """Made-up handles (consonant-vowel syllables), unique."""
+    """Made-up handles (consonant-vowel syllables), unique, in a reproducible order for a given seed."""
     cons, vow = "bdfgklmnprstvzx", "aeiou"
-    out: set[str] = set()
+    out: list[str] = []
     while len(out) < n:
         k = rng.integers(2, 4)
         s = "".join(rng.choice(list(cons)) + rng.choice(list(vow)) for _ in range(k))
         if rng.random() < 0.4:
             s += rng.choice(list("nrxs"))
-        out.add(s.capitalize() if rng.random() < 0.5 else s)
-    return sorted(out, key=lambda _: rng.random())
+        s = s.capitalize() if rng.random() < 0.5 else s
+        if s.lower() not in {o.lower() for o in out}:
+            out.append(s)
+    return out
 
 
 @dataclass

@@ -83,6 +83,10 @@ Filters: matches since a date, team, player, map and side.
 
 ## Try it (judges)
 
+**Hosted demo, nothing to install:** ✏️ *Streamlit Community Cloud URL*. It runs on the synthetic demo league; the first visit after a quiet spell can take up to a minute to wake the app.
+
+Or run it locally:
+
 ```bash
 git clone ✏️<repo URL> && cd val-op-profiler
 uv sync
