@@ -40,7 +40,7 @@ present it builds the demo league on the first visit (about 15 s) and opens it w
 `VALOP_DEMO=1` forces demo mode even where real data exists.
 
 1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub and choose **Create app**.
-2. Repository: this repo; branch `master`; main file `app/dashboard.py`.
+2. Repository: this repo; branch `master`; main file `streamlit_app.py` (the default; it runs `app/dashboard.py`).
 3. Under *Advanced settings*, pick Python 3.12 or newer (tested on 3.12 and 3.14). Dependencies come
    from `requirements.txt` (or `pyproject.toml` / `uv.lock`), and the theme from `.streamlit/config.toml`.
 4. Deploy. ✏️ *Hosted demo: add the app URL here.*
